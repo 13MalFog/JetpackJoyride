@@ -1,0 +1,119 @@
+[gd_scene load_steps=11 format=3 uid="uid://mamjmy8ivt8q"]
+
+[ext_resource type="Script" uid="uid://b5ku7mw1hh82h" path="res://Game.cs" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://qapp1ydmp3ew" path="res://barry.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://p8wvb87d6eva" path="res://Main.cs" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dhc4vsycmhayp" path="res://laser_object.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bh67rjadgos0e" path="res://coinSnakeScene.tscn" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://clcjsaj8qlbyt" path="res://roof_floor.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://v2657oeqmk6" path="res://SpawnTimer.cs" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://y07x7wawqj0w" path="res://CoinSpawnTimer.cs" id="7_272bh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(1168, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(1166, 64.4851)
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("1_lquwl")
+
+[node name="Game" type="Node" parent="."]
+process_mode = 1
+script = ExtResource("1_h2yge")
+laserObjectScene = ExtResource("2_0xm2m")
+coinSnakeScene = ExtResource("4_5vw27")
+
+[node name="RoofFloor" parent="Game" instance=ExtResource("5_lquwl")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Game"]
+position = Vector2(1133.96, 277.741)
+
+[node name="Roof" type="CollisionShape2D" parent="Game/StaticBody2D"]
+position = Vector2(-558.253, -208.797)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Floor" type="CollisionShape2D" parent="Game/StaticBody2D"]
+position = Vector2(-558.389, 339.948)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="Barry" parent="Game" instance=ExtResource("1_ig7tw")]
+position = Vector2(186, 233)
+
+[node name="laserObjectSpawn" type="Marker2D" parent="Game"]
+position = Vector2(1229.19, 324.622)
+
+[node name="SpawnTimer" type="Timer" parent="Game"]
+wait_time = 5.0
+autostart = true
+script = ExtResource("6_7mycd")
+
+[node name="coinSpawnTimer" type="Timer" parent="Game"]
+wait_time = 4.0
+autostart = true
+script = ExtResource("7_272bh")
+
+[node name="amountCoinsCollected" type="RichTextLabel" parent="Game"]
+offset_right = 40.0
+offset_bottom = 40.0
+text = "Coins collected: "
+fit_content = true
+autowrap_mode = 0
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+process_mode = 2
+visible = false
+
+[node name="MenuBackgroundColor" type="ColorRect" parent="MenuLayer"]
+offset_right = 1160.0
+offset_bottom = 660.0
+color = Color(0.147672, 0.147672, 0.147672, 0.607843)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -387.5
+offset_top = -157.5
+offset_right = 387.5
+offset_bottom = 157.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="RichTextHighscore" type="RichTextLabel" parent="MenuLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Your highscore: "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Highscore" type="RichTextLabel" parent="MenuLayer/VBoxContainer"]
+layout_mode = 2
+
+[node name="FinalScore" type="RichTextLabel" parent="MenuLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Your score:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RetryButton" type="Button" parent="MenuLayer/VBoxContainer"]
+layout_mode = 2
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="MenuLayer/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="OnDeath" from="Game" to="." method="OnPlayerDeath"]
+[connection signal="OnCollect" from="Game/Barry" to="Game" method="OnBarryCollect"]
+[connection signal="timeout" from="Game/SpawnTimer" to="Game" method="OnSpawnTimerTimeout"]
+[connection signal="timeout" from="Game/coinSpawnTimer" to="Game" method="onCoinSpawnTimerTimeout"]
+[connection signal="pressed" from="MenuLayer/VBoxContainer/RetryButton" to="." method="OnRetryButtonPressed"]
+[connection signal="pressed" from="MenuLayer/VBoxContainer/QuitButton" to="." method="OnQuit"]

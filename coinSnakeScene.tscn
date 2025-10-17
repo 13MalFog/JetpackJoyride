@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=4 uid="uid://bh67rjadgos0e"]
+
+[ext_resource type="TileSet" uid="uid://dn0bg14rpmox7" path="res://coinSnakeScene.tres" id="1_y8b43"]
+[ext_resource type="Script" uid="uid://c8y841tibarbg" path="res://CoinSnake.cs" id="2_y8b43"]
+
+[node name="CoinSnake" type="TileMapLayer"]
+tile_map_data = PackedByteArray("AAAGAAEAAAAAAAAAAQAIAAMAAAAAAAAAAQAKAAUAAAAAAAAAAQAMAAYAAAAAAAAAAQAPAAYAAAAAAAAAAQARAAUAAAAAAAAAAQATAAMAAAAAAAAAAQAVAAEAAAAAAAAAAQAXAP//AAAAAAAAAQAZAP3/AAAAAAAAAQAbAPz/AAAAAAAAAQAdAPz/AAAAAAAAAQAfAPz/AAAAAAAAAQAEAAAAAAAAAAAAAQACAP//AAAAAAAAAQAAAP//AAAAAAAAAQAhAP3/AAAAAAAAAQAjAP//AAAAAAAAAQA=")
+tile_set = ExtResource("1_y8b43")
+script = ExtResource("2_y8b43")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(614.389, 0)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnScreenExited"]

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://clcjsaj8qlbyt"]
+
+[ext_resource type="Script" uid="uid://bfb4cggvj7f0i" path="res://RoofFloorParallax.cs" id="1_rr0jr"]
+[ext_resource type="Texture2D" uid="uid://dks7ify83665d" path="res://4hurq0y5yms11.png" id="2_rr0jr"]
+
+[node name="RoofFloorParallax" type="Parallax2D"]
+repeat_size = Vector2(1189.69, 0)
+autoscroll = Vector2(-200, 0)
+repeat_times = 2
+script = ExtResource("1_rr0jr")
+
+[node name="RoofFace" type="Sprite2D" parent="."]
+position = Vector2(634.823, 344.628)
+scale = Vector2(1.183, 1.40835)
+texture = ExtResource("2_rr0jr")

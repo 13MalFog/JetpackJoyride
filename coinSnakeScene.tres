@@ -1,0 +1,10 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dn0bg14rpmox7"]
+
+[ext_resource type="PackedScene" uid="uid://bjokd2c81aowc" path="res://coin.tscn" id="1_u1xuo"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_y8b43"]
+resource_name = "Coins"
+scenes/1/scene = ExtResource("1_u1xuo")
+
+[resource]
+sources/0 = SubResource("TileSetScenesCollectionSource_y8b43")

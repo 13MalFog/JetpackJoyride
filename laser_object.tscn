@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhc4vsycmhayp"]
+
+[ext_resource type="Script" uid="uid://gbff26rpxklo" path="res://LaserObject.cs" id="1_4sil6"]
+[ext_resource type="Texture2D" uid="uid://bq6g1kondp6vd" path="res://Skärmbild 2025-10-17 093248.png" id="2_4sil6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4sil6"]
+size = Vector2(62, 243)
+
+[node name="laserObject" type="StaticBody2D"]
+script = ExtResource("1_4sil6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.5, -1.5)
+scale = Vector2(0.701149, 2.17117)
+texture = ExtResource("2_4sil6")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(58, 1)
+
+[node name="DeathArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathArea"]
+position = Vector2(1, -1.5)
+shape = SubResource("RectangleShape2D_4sil6")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnScreenExited"]
+[connection signal="body_entered" from="DeathArea" to="." method="OnDeathAreaBodyEntered"]
