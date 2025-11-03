@@ -1,13 +1,15 @@
-[gd_scene load_steps=11 format=3 uid="uid://mamjmy8ivt8q"]
+[gd_scene load_steps=13 format=3 uid="uid://mamjmy8ivt8q"]
 
 [ext_resource type="Script" uid="uid://b5ku7mw1hh82h" path="res://Game.cs" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://qapp1ydmp3ew" path="res://barry.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://p8wvb87d6eva" path="res://Main.cs" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dhc4vsycmhayp" path="res://laser_object.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bh67rjadgos0e" path="res://coinSnakeScene.tscn" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://cvetbxr3goetq" path="res://coinSmile.tscn" id="5_kek77"]
 [ext_resource type="PackedScene" uid="uid://clcjsaj8qlbyt" path="res://roof_floor.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://v2657oeqmk6" path="res://SpawnTimer.cs" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://y07x7wawqj0w" path="res://CoinSpawnTimer.cs" id="7_272bh"]
+[ext_resource type="Script" uid="uid://cefmr51qt72cb" path="res://PausedMenuLayer.cs" id="10_4c57u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1168, 50)
@@ -24,6 +26,7 @@ process_mode = 1
 script = ExtResource("1_h2yge")
 laserObjectScene = ExtResource("2_0xm2m")
 coinSnakeScene = ExtResource("4_5vw27")
+coinSmileScene = ExtResource("5_kek77")
 
 [node name="RoofFloor" parent="Game" instance=ExtResource("5_lquwl")]
 
@@ -111,9 +114,47 @@ text = "Retry"
 layout_mode = 2
 text = "Quit"
 
+[node name="pausedMenuLayer" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("10_4c57u")
+
+[node name="ColorRect" type="ColorRect" parent="pausedMenuLayer"]
+offset_right = 1158.0
+offset_bottom = 651.0
+color = Color(0.419608, 0.419608, 0.419608, 0)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="pausedMenuLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = -176.0
+offset_right = 417.0
+offset_bottom = 144.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="pausedMenuLayer/VBoxContainer"]
+layout_mode = 2
+text = "Resume"
+
+[node name="RetryButton" type="Button" parent="pausedMenuLayer/VBoxContainer"]
+layout_mode = 2
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="pausedMenuLayer/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
 [connection signal="OnDeath" from="Game" to="." method="OnPlayerDeath"]
 [connection signal="OnCollect" from="Game/Barry" to="Game" method="OnBarryCollect"]
 [connection signal="timeout" from="Game/SpawnTimer" to="Game" method="OnSpawnTimerTimeout"]
 [connection signal="timeout" from="Game/coinSpawnTimer" to="Game" method="onCoinSpawnTimerTimeout"]
 [connection signal="pressed" from="MenuLayer/VBoxContainer/RetryButton" to="." method="OnRetryButtonPressed"]
 [connection signal="pressed" from="MenuLayer/VBoxContainer/QuitButton" to="." method="OnQuit"]
+[connection signal="pressed" from="pausedMenuLayer/VBoxContainer/ResumeButton" to="." method="OnResumeButtonPressed"]
+[connection signal="pressed" from="pausedMenuLayer/VBoxContainer/RetryButton" to="." method="OnRetryButtonPressed"]
+[connection signal="pressed" from="pausedMenuLayer/VBoxContainer/QuitButton" to="." method="OnQuit"]

@@ -5,6 +5,7 @@ using System.Xml.Resolvers;
 
 public partial class Game : Node
 {
+	Random rand = new Random();
 
 	public float Basespeed = -200f;
 	private float elapsedTime = 0f;
@@ -22,7 +23,7 @@ public partial class Game : Node
 	[Export]
 	public PackedScene coinSnakeScene { get; set; }
 	[Export]
-	public PackedScene coinSmile{ get; set; }
+	public PackedScene coinSmileScene{ get; set; }
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -36,7 +37,7 @@ public partial class Game : Node
 	public override void _Process(double delta)
 	{
 		elapsedTime += (float)delta;
-		background.speed = Basespeed + (-15 * (elapsedTime / 2));
+		background.speed = Basespeed + (-15 * (elapsedTime / 6f));
 	}
 
 	// Gör en funktion för då timer tiden tar slut och spawnar då ett hinder
@@ -48,21 +49,36 @@ public partial class Game : Node
 		var position = spawnpoint.Position;
 		position.Y += offset1;
 		laserObject.Position = position;
-		laserObject.speed = Basespeed + (-15 * (elapsedTime/2));
+		laserObject.speed = Basespeed + (-15 * (elapsedTime / 6f));
 		laserObject.OnHit += OnDeathAreaBodyEntered;
 		AddChild(laserObject);
 	}
 	//Gör en funktion för då timern tar slut och spawnar en coin scen
 	public void onCoinSpawnTimerTimeout()
-    {
-		var coinSnake = coinSnakeScene.Instantiate<CoinSnake>();
-		Random rand = new Random();
+	{
+		var scenes = new PackedScene[] { coinSnakeScene, coinSmileScene };
+		int randomScene = rand.Next(scenes.Length);
+		var chosenScene = scenes[randomScene];
+
+		var coin = chosenScene.Instantiate<Node2D>();
+
 		int offset2 = rand.Next(310) - 160;
 		var position = spawnpoint.Position;
 		position.Y += offset2;
-		coinSnake.Position = position;
-		coinSnake.speed = Basespeed + (-15 * (elapsedTime/2));
-		AddChild(coinSnake);
+		coin.Position = position;
+
+		//speed = Basespeed + (-15 * (elapsedTime/2));
+
+		if (coin is CoinSnake coinSnake)
+		{
+			coinSnake.speed = Basespeed + (-15 * (elapsedTime / 6f));
+		}
+		else if(coin is CoinSmile coinSmile)
+        {
+            coinSmile.speed = Basespeed + (-15 * (elapsedTime / 6f));
+        }
+
+		AddChild(coin);
     }
 
 	public void OnDeathAreaBodyEntered(Barry body)

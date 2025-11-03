@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://qapp1ydmp3ew"]
 
 [ext_resource type="Script" uid="uid://tmuc7ca38ybi" path="res://Barry.cs" id="1_eir3u"]
-[ext_resource type="Texture2D" uid="uid://1x8m0vkdb7a4" path="res://icon.svg" id="1_fky2l"]
+[ext_resource type="Texture2D" uid="uid://bgelx25q7c7rg" path="res://stamsitehalka.jpg" id="2_eir3u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fky2l"]
 size = Vector2(65, 81)
@@ -11,12 +11,13 @@ size = Vector2(65, 81)
 
 [node name="Barry" type="CharacterBody2D"]
 script = ExtResource("1_eir3u")
-JumpVelocity = -45.0
 maxVelocityy = -530.0
+maxYVelocity = 700.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.5, 0.632813)
-texture = ExtResource("1_fky2l")
+position = Vector2(-1.52588e-05, -0.216776)
+scale = Vector2(0.0911079, 0.206131)
+texture = ExtResource("2_eir3u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_fky2l")
